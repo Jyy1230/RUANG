@@ -7,7 +7,7 @@ import { useSessionState } from "../spatial/active-session";
 import { useAI } from "./use-ai";
 import { AIPanel } from "./shared";
 import { finderResults } from "./finder-results";
-import { Button } from "@/components/ui/button";
+import { Button, primaryActionClass } from "@/components/ui/button";
 
 const examples = [
   {
@@ -24,7 +24,7 @@ const examples = [
   },
 ];
 export function Discovery() {
-  const ai = useAI("discover-equipment");
+  const ai = useAI("discover-equipment", "products");
   const [need, setNeed] = useSessionState("discovery:need", "");
   const [consent, setConsent] = useSessionState("discovery:consent", false);
   const input = useRef<HTMLTextAreaElement>(null);
@@ -49,7 +49,7 @@ export function Discovery() {
             onSubmit={(e) => {
               e.preventDefault();
               if (!consent || !need.trim() || ai.busy) return;
-              void ai.run({ text: need.trim(), discoveryMode: "situation" });
+              void ai.run({ text: need.trim(), discoveryMode: "products" });
             }}
           >
             <label>
@@ -121,54 +121,56 @@ export function Discovery() {
             Equipment to explore
           </h2>
           <div className="finder-goal">
-            <p>
-              {result.goal ||
-                "Review these equipment categories for your situation."}
-            </p>
+            <p>{result.goal || "Explore these products for your situation."}</p>
           </div>
-          {result.categories.length ? (
-            <section>
-              <h3>Suggested equipment</h3>
-              <div className="finder-category-grid">
-                {result.categories.map((item) => (
-                  <article className="finder-category-card" key={item.category}>
-                    <Image
-                      src={item.image}
-                      alt={`${item.category} category illustration`}
-                      width={320}
-                      height={320}
-                      sizes="(min-width:768px) 200px, 70vw"
-                    />
-                    <div className="finder-category-copy">
-                      <h4>{item.category}</h4>
-                      <ul>
-                        {item.bullets.map((text, i) => (
-                          <li key={i}>{text}</li>
-                        ))}
-                      </ul>
-                      <Link
-                        className="secondary finder-action"
-                        href={`/equipment?category=${encodeURIComponent(item.category)}`}
-                        aria-label={`Explore options: ${item.category}`}
-                      >
-                        Explore options
-                        <ArrowRight size={18} aria-hidden />
-                      </Link>
+          {result.products.length ? (
+            <div className="finder-product-list">
+              {result.products.map((item) => (
+                <article className="finder-product-card" key={item.product.id}>
+                  <div className="finder-product-header">
+                    <div
+                      className="finder-product-image"
+                      style={{ backgroundColor: item.background }}
+                    >
+                      <Image
+                        src={item.image}
+                        alt={item.product.name}
+                        width={160}
+                        height={160}
+                        sizes="96px"
+                      />
                     </div>
-                  </article>
-                ))}
-              </div>
-            </section>
+                    <div className="finder-product-info">
+                      <h3>{item.product.name}</h3>
+                      <p>
+                        {item.product.research?.supplier ||
+                          "Supplier not available"}
+                      </p>
+                      <p className="finder-product-price">{item.price}</p>
+                    </div>
+                  </div>
+                  <h4>Why explore this?</h4>
+                  <ul>
+                    {item.bullets.map((text, i) => (
+                      <li key={i}>{text}</li>
+                    ))}
+                  </ul>
+                  <Link
+                    className={`${primaryActionClass} finder-action`}
+                    href={`/equipment/${item.product.id}`}
+                    aria-label={`View equipment: ${item.product.name}`}
+                  >
+                    View equipment <ArrowRight size={18} aria-hidden />
+                  </Link>
+                </article>
+              ))}
+            </div>
           ) : (
             <p role="status">
-              No clear equipment categories yet. Add detail about the activities
-              you need help with, or browse equipment manually.
+              No suitable catalogue match found. Try describing another need or
+              browse equipment.
             </p>
           )}
-          <section className="finder-next">
-            <h3>Next step</h3>
-            <p>{result.nextStep}</p>
-          </section>
           <Button
             className="finder-action"
             variant="secondary"
@@ -196,9 +198,11 @@ export function Discovery() {
       <p className="finder-limitation">
         Suggestions are for planning, not clinical advice.
       </p>
-      <Link className="secondary finder-action" href="/equipment">
-        Browse equipment
-      </Link>
+      {(!result || !result.products.length) && (
+        <Link className="secondary finder-action" href="/equipment">
+          Browse equipment
+        </Link>
+      )}
     </AIPanel>
   );
 }

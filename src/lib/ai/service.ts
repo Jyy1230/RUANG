@@ -59,7 +59,7 @@ const realProvider: ProviderCall = async (
           : systemPrompt,
       output: Output.object({
         schema:
-          action === "discover-equipment" && input.discoveryMode === "situation"
+          action === "discover-equipment" && Boolean(input.discoveryMode)
             ? discoverySituationOutput
             : outputs[action],
       }),
@@ -294,8 +294,12 @@ export function createAIService(
               discovery: undefined,
             }).catalogue?.map((c) => c.id),
           );
-          if (r.recommendations.some((x) => !known.has(x.equipmentId)))
-            throw new AIError("output");
+          if (r.recommendations.some((x) => !known.has(x.equipmentId))) {
+            if (!input.discoveryMode) throw new AIError("output");
+            r.recommendations = r.recommendations.filter((x) =>
+              known.has(x.equipmentId),
+            );
+          }
           const seen = new Set<string>();
           const filtered = r.recommendations.filter((x) => {
             if (!eligible.has(x.equipmentId) || seen.has(x.equipmentId))
@@ -303,6 +307,7 @@ export function createAIService(
             seen.add(x.equipmentId);
             return true;
           });
+          if (input.discoveryMode) filtered.splice(3);
           const requested = context.requestedCategories ?? [];
           const relevant = (line: string) =>
             !requested.length ||
@@ -318,7 +323,10 @@ export function createAIService(
           }
           r.confirm = r.confirm.filter(relevant);
           r.questions = r.questions.filter(relevant);
-          if (filtered.length !== r.recommendations.length) {
+          if (
+            !input.discoveryMode &&
+            filtered.length !== r.recommendations.length
+          ) {
             r.recommendations = filtered;
             r.confirm = [
               "Confirm actual equipment dimensions and price with your supplier.",
@@ -327,6 +335,7 @@ export function createAIService(
               "Which model and transport configuration should you plan for?",
             ];
           }
+          r.recommendations = filtered;
         }
         const data =
           action === "extract-specifications"

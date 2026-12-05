@@ -1,43 +1,32 @@
-# Situation-led equipment finder
+# Product equipment finder
 
-The existing sparkle accordion is titled “What equipment do I need?”. One
-natural-language description replaces the separate room, category and preference
-fields. The three quick-start chips fill the description only; they neither
-select categories nor submit. Consent, loading/error states and manual browsing
-remain available. Existing catalogue filters are unchanged.
+The homepage finder retains one natural-language description, quick examples,
+explicit external-AI consent, loading/error handling and editable description.
+Requests use `text` and `discoveryMode: "products"`; this also separates cached
+product results from former category results. No inferred room, budget or rental
+values are fabricated into structured inputs.
 
-The request uses `text` plus `discoveryMode: "situation"`. No room, budget,
-preference, saved-plan data or fabricated structured values are sent. The
-situation-mode context provides all active predefined catalogue categories and
-research, rather than pre-filtering candidates by keywords. The model reads
-explicit room/budget/rental preferences from the original description; missing
-preferences remain unspecified. Legacy structured clients retain their previous
-intent matching and conflict checks.
+The provider receives every active catalogue product with its ID, name, category,
+description and research (dimensions, supplier, prices, rental offers, features and
+uncertainties). Discovery instructions ask for up to three relevant, ranked IDs,
+a short situation summary and at most two qualitative explanation sentences per
+product. No-match responses remain empty. Other AI workflows are unchanged.
 
-The discovery-only system instructions and strict situation-generation schema
-require a concise goal, up to three distinct category recommendations with up
-to two brief bullets each, and one next step. Existing recommendation/confirm/
-question arrays remain empty for compatibility. General response validation still
-accepts legacy envelopes, which can be grouped into categories without product
-invention. Both server and client constrain and deduplicate category results;
-unknown/unavailable categories and empty cards are omitted. Safety validation,
-server rate limits, budget controls and zero automatic retries remain intact.
+The generation schema bounds the response. Server validation rejects unsafe
+clinical/fit claims and numerical product claims in explanations. Unknown IDs
+are omitted, duplicates removed and results capped. Client presentation also
+resolves only active catalogue IDs. Names, suppliers, full price/rental terms,
+transparent thumbnails and Morandi backgrounds come directly from local data.
+The AI cannot supply those card fields or navigation URLs.
 
-Results use a seafoam goal, existing category illustrations, concise bullet
-lists, filtered-catalogue Explore options links and a beige next step. Edit
-description retains the text and resets consent for the next request. Empty or
-invalid responses retain manual browsing; no filler categories are manufactured.
-Comparison AI remains disabled. Other AI tools and product/model data are untouched.
+Cards link directly to `/equipment/{id}`. Edit description preserves the input
+and clears consent; manual browsing remains available on empty/error results.
+No comparison AI entry point is restored.
 
-Verification without live AI calls:
-
+Verification uses deterministic provider/browser fixtures, without paid requests:
 - `node --conditions=react-server --import tsx --test tests/discovery-intent.test.ts tests/discovery-finder.test.ts tests/ai-reliability.test.ts`
-- `node scripts/verify-discovery.mjs` against the running production build,
-  setting `RUANG_PLAYWRIGHT_MODULE` to an existing Playwright module if necessary.
-- Browser fixtures exercise the supplied hospital-discharge description, category
-  links and filters, product entry and a measured space check, retained editing,
-  consent/loading, empty/invalid/service-error handling, and A/A+/A++ on mobile
-  and desktop without overflow. AI endpoint responses are intercepted fixtures.
-
-These tests verify the prompt/context contract and complete application journey.
-Live model interpretation quality has not been represented as a paid test call.
+- `node scripts/verify-discovery.mjs` against a running production build.
+Fixtures cover rental-bed, bathroom, mobility and no-match responses, ID/data
+integrity, consent/loading, all result links, manual fit checking, retained edits,
+empty/error responses and A/A+/A++ layouts at mobile and desktop widths. They
+verify the application contract, not live-model recommendation quality.

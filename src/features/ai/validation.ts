@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { finderResults } from "./finder-results";
+import { conciseFinderText } from "./finder-results";
 import { compactRoomResult } from "./room-insights";
 import { outputs, type AIAction, type AIResults } from "./contracts";
 export class AIValidationError extends Error {
@@ -167,6 +167,10 @@ export function validateAIOutput<K extends AIAction>(
         data.goal ?? "",
         data.nextStep ?? "",
         ...(data.categories ?? []).flatMap((item) => item.bullets),
+        ...data.recommendations.flatMap((item) => [
+          item.reason,
+          ...item.considerations,
+        ]),
       ];
       if (
         prose.some(
@@ -178,18 +182,29 @@ export function validateAIOutput<K extends AIAction>(
         )
       )
         throw new AIValidationError("output");
-      const concise = finderResults(data);
+      if (
+        data.recommendations.some((item) =>
+          [item.reason, ...item.considerations].some((text) =>
+            /(?:RM|MYR|\$)\s*\d|\d(?:\.\d+)?\s*(?:cm|mm|metres?|meters?|inches|kg)\b/i.test(
+              text,
+            ),
+          ),
+        )
+      )
+        throw new AIValidationError("output");
       return {
         ...data,
-        goal: data.goal !== undefined ? concise.goal : undefined,
-        categories:
-          data.categories !== undefined
-            ? concise.categories.map(({ category, bullets }) => ({
-                category,
-                bullets,
-              }))
+        goal:
+          data.goal !== undefined
+            ? conciseFinderText(data.goal, 28)
             : undefined,
-        nextStep: data.nextStep !== undefined ? concise.nextStep : undefined,
+        recommendations: data.recommendations.map((item) => ({
+          ...item,
+          reason: conciseFinderText(item.reason, 15),
+          considerations: item.considerations
+            .map((text) => conciseFinderText(text, 15))
+            .slice(0, 1),
+        })),
       } as AIResults[K];
     }
   }

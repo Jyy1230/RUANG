@@ -17,7 +17,7 @@ links and no website controls. See [print behaviour and actual PDF checks](docs/
 ## Equipment discovery
 
 “What equipment do I need?” uses one situation description and compact examples,
-then suggests exploratory categories with links to the existing catalogue filters. See [form behaviour and fixture checks](docs/DISCOVERY_FORM.md).
+then recommends up to three specific active catalogue products with concise reasons and direct detail links. Product facts and pricing come from catalogue data. See [form behaviour and fixture checks](docs/DISCOVERY_FORM.md).
 
 ## Room photo insights
 

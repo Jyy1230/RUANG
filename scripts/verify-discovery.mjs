@@ -48,31 +48,30 @@ const description =
   "My elderly mother is coming home from the hospital soon. She has difficulty getting out of bed and moving around independently. I want to prepare a comfortable space for her but I'm not sure what equipment to look for.";
 const fixture = {
   goal: "Explore equipment options for your mother's return home and daily movement.",
-  categories: [
+  recommendations: [
     {
-      category: "Hospital Beds",
-      bullets: [
-        "Explore adjustable bed options when reviewing support for getting up.",
-        "Compare product dimensions with the available space in the bedroom.",
+      equipmentId: "bed-001",
+      reason:
+        "Manual backrest and knee adjustments are options for the bedroom you described.",
+      considerations: [
+        "Review the monthly rental terms and your measured bedroom space.",
       ],
     },
     {
-      category: "Walking Aids",
-      bullets: [
-        "Explore walking support options to discuss with your supplier and care team.",
-      ],
+      equipmentId: "wf-001",
+      reason:
+        "This foldable walking frame is an option for the indoor movement you described.",
+      considerations: ["Discuss the appropriate support with your care team."],
     },
     {
-      category: "Wheelchairs",
-      bullets: [
-        "Explore seated mobility options for moving between spaces at home.",
-        "Check product dimensions and discuss suitability with your care team.",
+      equipmentId: "wc-001",
+      reason:
+        "This manual wheelchair offers seated mobility for the movement needs you described.",
+      considerations: [
+        "Measure the intended routes and confirm the supplier specifications.",
       ],
     },
   ],
-  nextStep:
-    "Explore product options, then check the available space using confirmed measurements.",
-  recommendations: [],
   confirm: [],
   questions: [],
 };
@@ -90,7 +89,7 @@ try {
   await p.route("**/api/ai/discover-equipment", async (route) => {
     const body = route.request().postDataJSON();
     calls.push(body);
-    assert.equal(body.discoveryMode, "situation");
+    assert.equal(body.discoveryMode, "products");
     assert.equal(body.consent, true);
     for (const key of ["room", "discovery", "plan", "image"])
       assert.equal(body[key], undefined);
@@ -107,7 +106,7 @@ try {
       json: {
         data:
           responseMode === "empty"
-            ? { ...fixture, categories: [] }
+            ? { ...fixture, recommendations: [] }
             : responseMode === "invalid"
               ? { bad: "response" }
               : fixture,
@@ -160,14 +159,23 @@ try {
     .waitFor();
   assert.equal(calls.length, 1);
   assert.equal(calls[0].text, description);
-  assert.equal(await panel.locator(".finder-category-card").count(), 3);
+  assert.equal(await panel.locator(".finder-product-card").count(), 3);
   assert.equal(await panel.locator("textarea,select").count(), 0);
-  for (const card of await panel.locator(".finder-category-card").all()) {
+  for (const card of await panel.locator(".finder-product-card").all()) {
     assert.ok((await card.locator("li").count()) <= 2);
     for (const text of await card.locator("li").allTextContents())
       assert.ok(text.split(/\s+/).length <= 15);
     await card.locator("img").evaluate((e) => e.decode());
   }
+  const firstCard = panel.locator(".finder-product-card").first();
+  assert.match(await firstCard.textContent(), /Wellcare Medical/);
+  assert.match(await firstCard.textContent(), /RM150\/month/);
+  assert.equal(
+    await firstCard
+      .locator(".finder-product-image")
+      .evaluate((e) => getComputedStyle(e).backgroundColor),
+    "rgb(175, 207, 199)",
+  );
   const result = panel.locator(".finder-results");
   assert.equal(await result.locator("details").count(), 0);
   for (const size of ["Standard", "Large", "Extra large"]) {
@@ -199,33 +207,19 @@ try {
   await p.getByRole("button", { name: /^Text size:/ }).click();
   await p.getByRole("radio", { name: "Standard", exact: true }).check();
   await p.keyboard.press("Escape");
-  for (const category of ["Hospital Beds", "Walking Aids", "Wheelchairs"]) {
+  for (const [id, name] of [
+    ["bed-001", "VITARIS 2 Function Manual Bed"],
+    ["wf-001", "Nusa Medic MM/1407"],
+    ["wc-001", "Lynx Lite 20-inch"],
+  ]) {
     const link = panel.getByRole("link", {
-      name: "Explore options: " + category,
+      name: "View equipment: " + name,
       exact: true,
     });
-    assert.equal(
-      await link.getAttribute("href"),
-      "/equipment?category=" + encodeURIComponent(category),
-    );
+    assert.equal(await link.getAttribute("href"), "/equipment/" + id);
     await link.click();
-    await p.waitForURL("**/equipment?category=*");
-    await p.locator(".equipment-card:not(.category-card)").first().waitFor();
-    const expected = { "Hospital Beds": 3, "Walking Aids": 2, Wheelchairs: 3 }[
-      category
-    ];
-    assert.equal(
-      await p.locator(".equipment-card:not(.category-card)").count(),
-      expected,
-    );
-    if (category === "Wheelchairs") {
-      await p
-        .getByRole("link", {
-          name: "View details: Lynx Lite 20-inch",
-          exact: true,
-        })
-        .click();
-      await p.waitForURL("**/equipment/wc-001");
+    await p.waitForURL("**/equipment/" + id);
+    if (id === "wc-001") {
       await p
         .getByRole("link", { name: "Check if it fits", exact: true })
         .click();
@@ -275,8 +269,8 @@ try {
   );
   await consent.check();
   await submit().click();
-  await panel.getByText(/No clear equipment categories yet/).waitFor();
-  assert.equal(await panel.locator(".finder-category-card").count(), 0);
+  await panel.getByText(/No suitable catalogue match found/).waitFor();
+  assert.equal(await panel.locator(".finder-product-card").count(), 0);
   await panel
     .getByRole("button", { name: "Edit description", exact: true })
     .click();
@@ -285,7 +279,7 @@ try {
   responseMode = "invalid";
   await submit().click();
   await panel.getByRole("alert").waitFor();
-  assert.equal(await panel.locator(".finder-category-card").count(), 0);
+  assert.equal(await panel.locator(".finder-product-card").count(), 0);
   assert.ok(
     await panel
       .getByRole("link", { name: "Browse equipment", exact: true })
@@ -308,8 +302,8 @@ try {
           "single description, no filters",
           "no automatic example requests",
           "explicit consent and loading",
-          "bounded category results",
-          "all catalogue routes and manual fit check",
+          "bounded product results",
+          "all product detail routes and manual fit check",
           "edit retains description",
           "empty/invalid/service-error fallback",
           "A/A+/A++ without overflow",
@@ -322,7 +316,7 @@ try {
     ),
   );
   console.log(
-    "PASS: Natural description → category suggestions → all filtered catalogues → product fit check. Consent/loading, retained editing, empty/invalid/error handling and A/A+/A++ mobile/desktop layouts passed; no live AI calls.",
+    "PASS: Natural description → product suggestions → all product details → product fit check. Consent/loading, retained editing, empty/invalid/error handling and A/A+/A++ mobile/desktop layouts passed; no live AI calls.",
   );
 } finally {
   await browser.close();

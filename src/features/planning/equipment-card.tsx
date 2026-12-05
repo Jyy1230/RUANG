@@ -5,14 +5,7 @@ import { ChevronRight } from "lucide-react";
 import { catalogueCardPrice } from "./catalogue-card-price";
 import thumbnails from "./catalogue-thumbnails.json";
 
-const categoryBackground: Record<string, string> = {
-  "Hospital Beds": "#AFCFC7",
-  Wheelchairs: "#D6B7BA",
-  "Walking Aids": "#DCC7A7",
-  "Commode Chairs": "#BCCDD7",
-  "Comfort & Wellness": "#CDC0D3",
-  "Home & Living": "#BBCBAD",
-};
+import { categoryBackground } from "./category-backgrounds";
 export function EquipmentCard({
   item,
   src,

@@ -1,161 +1,37 @@
 import test from "node:test";
-import { discoverySituationOutput } from "../src/features/ai/contracts";
 import assert from "node:assert/strict";
+import { discoverySituationOutput } from "../src/features/ai/contracts";
 import { finderResults } from "../src/features/ai/finder-results";
 import { validateAIOutput } from "../src/features/ai/validation";
 import { createAIService } from "../src/lib/ai/service";
-import { instructions } from "../src/lib/ai/context";
-const description =
-  "My elderly mother is coming home from the hospital soon. She has difficulty getting out of bed and moving around independently. I want to prepare a comfortable space for her but I'm not sure what equipment to look for.";
-const answer = {
-  goal: "Explore equipment options for your mother's return home and daily movement.",
-  categories: [
-    {
-      category: "Hospital Beds",
-      bullets: [
-        "Explore adjustable bed options when reviewing support for getting up.",
-        "Compare product dimensions with the available space in the bedroom.",
-      ],
-    },
-    {
-      category: "Walking Aids",
-      bullets: [
-        "Explore mobility options to discuss with your supplier and care team.",
-      ],
-    },
-  ],
-  nextStep:
-    "Explore product options and check your available space using confirmed measurements.",
-  recommendations: [],
+import { equipment, priceLabel } from "../src/features/planning/catalogue";
+const rec = (equipmentId: string) => ({
+  equipmentId,
+  reason: "Explore this option for your stated home preparation needs.",
+  considerations: ["Confirm measurements and terms with the supplier."],
+});
+const answer = (ids: string[]) => ({
+  goal: "Explore these products for your home preparation needs.",
+  recommendations: ids.map(rec),
   confirm: [],
   questions: [],
-};
-test("situation mode sends the complete description and all active categories without keyword gating or fabricated preferences", async () => {
-  let calls = 0;
-  const run = createAIService(
-    async (action, input, context) => {
-      calls++;
-      assert.equal(action, "discover-equipment");
-      assert.equal(
-        input.text,
-        description + " I prefer to rent within RM200 per month.",
-      );
-      assert.equal(input.discovery, undefined);
-      assert.equal(input.room, undefined);
-      assert.equal(context.requestedCategories?.length, 0);
-      assert.equal(new Set(context.catalogue?.map((x) => x.category)).size, 6);
-      assert.equal(context.room, undefined);
-      assert.equal(context.terms, undefined);
-      assert.equal(context.budgetRM, undefined);
-      return answer;
-    },
-    () => ({ AI_GATEWAY_API_KEY: "fixture-only" }),
-  );
-  const result = (await run(
-    "discover-equipment",
-    {
-      consent: true,
-      session: "11111111-1111-4111-8111-111111111111",
-      text: description + " I prefer to rent within RM200 per month.",
-      discoveryMode: "situation",
-    },
-    "fixture-ip",
-  )) as { data: typeof answer };
-  assert.equal(calls, 1);
-  assert.deepEqual(
-    result.data.categories.map((x) => x.category),
-    ["Hospital Beds", "Walking Aids"],
-  );
-  assert.match(
-    instructions["discover-equipment"],
-    /Do not merely echo keywords/,
-  );
 });
-test("category presentation deduplicates, caps concise bullets and supports validated legacy responses", () => {
-  const result = finderResults(
-    validateAIOutput("discover-equipment", {
-      ...answer,
-      categories: [
-        ...answer.categories,
-        {
-          category: "Hospital Beds",
-          bullets: ["Another consideration about the equipment."],
-        },
-      ],
-    }),
-  );
-  assert.equal(result.categories.length, 2);
-  assert.equal(result.categories[0].bullets.length, 2);
-  for (const category of result.categories)
-    for (const bullet of category.bullets)
-      assert.ok(bullet.split(/\s+/).length <= 15);
-  const legacy = finderResults(
-    validateAIOutput("discover-equipment", {
-      recommendations: [
-        {
-          equipmentId: "wc-001",
-          reason: "Explore movement options for use at home.",
-          considerations: [
-            "Check the product dimensions against your available space.",
-          ],
-        },
-        {
-          equipmentId: "lew-01",
-          reason: "Another wheelchair option.",
-          considerations: [],
-        },
-      ],
-      confirm: [],
-      questions: [],
-    }),
-  );
-  assert.equal(legacy.categories.length, 1);
-  assert.equal(legacy.categories[0].category, "Wheelchairs");
-});
-test("incomplete category responses remain empty rather than filling a quota; invalid and unsafe output is rejected", () => {
-  assert.deepEqual(finderResults({ ...answer, categories: [] }).categories, []);
+test("product generation requires a summary and up to three IDs with bounded explanations", () => {
   assert.equal(
-    finderResults(
-      validateAIOutput("discover-equipment", {
-        recommendations: [],
-        confirm: [],
-        questions: [],
-      }),
-    ).categories.length,
-    0,
+    discoverySituationOutput.safeParse(answer(["bed-001"])).success,
+    true,
   );
-  assert.throws(
-    () =>
-      validateAIOutput("discover-equipment", {
-        ...answer,
-        categories: [
-          { category: "Made-up category", bullets: ["Invented equipment."] },
-        ],
-      }),
-    { code: "schema" },
+  assert.equal(
+    discoverySituationOutput.safeParse(
+      answer(["bed-001", "bed-003", "wc-001", "wf-001"]),
+    ).success,
+    false,
   );
-  assert.throws(
-    () =>
-      validateAIOutput("discover-equipment", {
-        ...answer,
-        goal: "The room is safe.",
-      }),
-    { code: "output" },
+  assert.equal(
+    discoverySituationOutput.safeParse({ ...answer([]), categories: [] })
+      .success,
+    false,
   );
-  assert.throws(
-    () =>
-      validateAIOutput("discover-equipment", {
-        ...answer,
-        categories: [
-          { category: "Walking Aids", bullets: ["This will prevent falls."] },
-        ],
-      }),
-    { code: "output" },
-  );
-});
-
-test("live situation generation requires goal, categories and next step", () => {
-  assert.equal(discoverySituationOutput.safeParse(answer).success, true);
   assert.equal(
     discoverySituationOutput.safeParse({
       recommendations: [],
@@ -165,19 +41,124 @@ test("live situation generation requires goal, categories and next step", () => 
     false,
   );
 });
-
-test("category guidance cannot claim measured room fit", () => {
-  assert.throws(
-    () =>
-      validateAIOutput("discover-equipment", {
-        ...answer,
-        categories: [
-          {
-            category: "Hospital Beds",
-            bullets: ["The bed will fit the bedroom."],
-          },
-        ],
-      }),
-    { code: "output" },
+for (const scenario of [
+  {
+    text: "Rent a hospital bed for my bedroom, under RM250 per month.",
+    ids: ["bed-001", "bed-003"],
+  },
+  {
+    text: "A stationary commode for my bathroom under RM300, purchase only.",
+    ids: ["cc-002"],
+  },
+  {
+    text: "Explore walking support and seated mobility for moving between rooms.",
+    ids: ["wf-001", "wc-001"],
+  },
+  { text: "I need a kitchen refrigerator, not care equipment.", ids: [] },
+])
+  test(`catalogue facts and product IDs survive scenario: ${scenario.text}`, async () => {
+    const run = createAIService(
+      async (action, input, context) => {
+        assert.equal(action, "discover-equipment");
+        assert.equal(input.text, scenario.text);
+        assert.equal(context.catalogue?.length, equipment.length);
+        assert.equal(context.room, undefined);
+        assert.equal(context.budgetRM, undefined);
+        assert.equal(context.terms, undefined);
+        for (const item of context.catalogue ?? []) {
+          assert.ok(item.id && item.name && item.description);
+          assert.ok(item.research?.supplier);
+          assert.ok(item.research?.price);
+        }
+        assert.ok(
+          context.catalogue?.find((x) => x.id === "bed-003")?.research
+            ?.alternativePrices?.length,
+        );
+        return answer(scenario.ids);
+      },
+      () => ({ AI_GATEWAY_API_KEY: "fixture-only" }),
+    );
+    const result = (await run(
+      "discover-equipment",
+      {
+        consent: true,
+        session: "11111111-1111-4111-8111-111111111111",
+        text: scenario.text,
+        discoveryMode: "products",
+      },
+      "fixture-" + scenario.ids.join("-"),
+    )) as { data: ReturnType<typeof answer> };
+    assert.deepEqual(
+      result.data.recommendations.map((x) => x.equipmentId),
+      scenario.ids,
+    );
+    const view = finderResults(result.data);
+    assert.deepEqual(
+      view.products.map((x) => x.product.id),
+      scenario.ids,
+    );
+    for (const item of view.products) {
+      assert.equal(
+        item.price,
+        priceLabel(equipment.find((x) => x.id === item.product.id)!),
+      );
+      assert.match(item.image, /\/images\/catalogue\//);
+      assert.ok(item.bullets.length <= 2);
+    }
+  });
+test("unknown, duplicate and retired products cannot appear; valid siblings remain", async () => {
+  const raw = answer(["invented", "bed-001", "bed-001", "wc-001"]);
+  const run = createAIService(
+    async () => raw,
+    () => ({ AI_GATEWAY_API_KEY: "fixture-only" }),
   );
+  const result = (await run(
+    "discover-equipment",
+    {
+      consent: true,
+      session: "22222222-2222-4222-8222-222222222222",
+      text: "Explore products",
+      discoveryMode: "products",
+    },
+    "unknown-fixture",
+  )) as { data: typeof raw };
+  assert.deepEqual(
+    result.data.recommendations.map((x) => x.equipmentId),
+    ["bed-001", "wc-001"],
+  );
+  assert.equal(
+    finderResults(answer(["invented", "bed-002", "wc-002", "h-001"])).products
+      .length,
+    0,
+  );
+  assert.equal(
+    finderResults(answer(equipment.slice(0, 4).map((x) => x.id))).products
+      .length,
+    3,
+  );
+});
+test("unsafe fit, clinical and invented numeric product claims are rejected", () => {
+  for (const reason of [
+    "The bed will fit the bedroom.",
+    "This prevents falls.",
+    "This cures pain.",
+    "Costs RM100.",
+    "Measures 80 cm wide.",
+  ]) {
+    const raw = answer(["bed-001"]);
+    raw.recommendations[0].reason = reason;
+    assert.throws(() => validateAIOutput("discover-equipment", raw), {
+      code: "output",
+    });
+  }
+});
+test("legacy product envelopes remain usable without category cards", () => {
+  const result = finderResults(
+    validateAIOutput("discover-equipment", {
+      recommendations: [rec("wc-001")],
+      confirm: [],
+      questions: [],
+    }),
+  );
+  assert.equal(result.products[0].product.id, "wc-001");
 });
