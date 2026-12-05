@@ -1,168 +1,229 @@
-# ruang.
+<div align="center">
+  <img src="public/logo.svg" alt="RUANG" width="200" />
 
-**Make room for care.** An AR home care readiness planner for Malaysian families and caregivers, built on the existing Next.js / TypeScript / Tailwind / model-viewer foundation.
+  <h1>Make room for care.</h1>
+  <p><strong>AI &amp; AR Home Care and Wellbeing Planner</strong></p>
+  <p>Helping Malaysian families and caregivers prepare a home that feels comfortable, familiar and ready for care.</p>
+  <p><a href="https://ruang-homecare.vercel.app/"><strong>Live demo</strong></a> · <a href="#features">Features</a> · <a href="#tech-stack">Tech stack</a> · <a href="#getting-started">Getting started</a></p>
+  <img src="public/images/ruang-hero-poster.webp" alt="Illustrative scene of a caregiver and an older family member at home" width="680" />
+</div>
 
-## Current catalogue
+## About RUANG
 
-12 active products now have matching GLBs, hosted USDZs, product renders and orthographic top views. The seven latest owner-supplied models are integrated; original files remain separate. BED-002, WC-002 and H-001 are retired from new choices while their saved records remain compatible. Jessy's `2df7fc6` text-size controls, multi-category filters and in-site confirmations are retained. See [current assets, sources, verification and phone test instructions](docs/COMPLETE_CATALOGUE.md). Older phase sections below describe historical scope.
+Preparing a home for an older loved one, a person returning from hospital, or someone who needs everyday mobility support can be overwhelming. Families may not know which equipment to explore, how much room it occupies, or what to measure before renting or purchasing it.
 
-The catalogue uses transparent model thumbnails on category-specific Morandi
-backgrounds. See [thumbnail rendering and verification](docs/CATALOGUE_THUMBNAILS.md).
+RUANG brings equipment discovery, interactive 3D models, augmented reality (AR) and measurement-based space planning into a single mobile-first web application. It also makes room for personal comfort and wellbeing, allowing users to explore familiar objects and create a space that still feels like home.
 
-## Individual PDF reports
+Built for the Luma Malaysia AI Hackathon 2026, with Hi3D-generated 3D assets integrated into a practical home-care planning experience.
 
-Individual reports use a dedicated A4 print document with one logo, ordinary supplier
-links and no website controls. See [print behaviour and actual PDF checks](docs/PRINT_REPORTS.md).
+### Who it is for
 
-## Equipment discovery
+- Family members and caregivers preparing a home for care or recovery.
+- Older adults and people exploring options for everyday mobility and comfort.
+- Households comparing home-care equipment before purchasing or renting.
 
-“What equipment do I need?” uses one situation description and compact examples,
-then recommends up to three specific active catalogue products with concise reasons and direct detail links. Product facts and pricing come from catalogue data. See [form behaviour and fixture checks](docs/DISCOVERY_FORM.md).
+## How it works
 
-## Room photo insights
+| Step | Experience |
+| --- | --- |
+| 1. Discover | Describe your situation to receive optional AI product suggestions, or browse and filter the equipment catalogue. |
+| 2. Visualise | Inspect a product in interactive 3D and preview it in your own room using AR on a supported device. |
+| 3. Check your space | Enter physical equipment and room dimensions to check the rectangular footprint in both orientations. |
+| 4. Compare | Compare two equipment options using the same room dimensions and view their footprint diagrams side by side. |
+| 5. Plan | Save equipment and checked results in My Plan, revisit measurements and export individual planning reports. |
 
-The optional room-analysis panel uses compact bullet-point findings, explicit consent
-and one reviewed Save & continue action. See [room-analysis behaviour and fixture
-checks](docs/ROOM_ANALYSIS.md).
+Users can also open the independent AR experience to import their own 3D model without selecting a catalogue product.
 
-## Run locally
+## Features
 
-The homepage uses a local 524 KB looping hero video without playback controls, with
-off-screen pausing and a reduced-motion poster. See [hero media notes and focused
-verification](docs/HERO_ANIMATION.md).
+| Feature | What RUANG offers |
+| --- | --- |
+| AI equipment discovery | Natural-language situation input and quick-start examples; up to three relevant catalogue products with concise reasons, practical considerations and direct product detail links. Product facts come from the catalogue, not AI-generated values. |
+| Equipment catalogue | 12 active model-backed products across six categories; search, multi-category filters, supplier information, source-listed specifications and indicative RM pricing. |
+| Interactive 3D & AR | Rotate and zoom product models; preview supported catalogue models in the real environment using native or browser AR. |
+| Personal AR experience | Import a GLB file (up to 50 MB), inspect the model and explore it in AR. Supports personal objects, furniture and decorative items as well as care equipment. |
+| AI room insights | Optionally analyse a room photo to identify visible considerations, furniture nearby, areas to measure and practical next steps. Review observations before saving them. |
+| Space Check | Guided Equipment → Room → Results flow with automatic 0°/90° footprint evaluation, a 2D diagram and remaining-space or shortfall measurements. Optional AI explanations use the calculated facts. |
+| Equipment comparison | Compare two options within a category against the same room dimensions without overwriting individual saved checks. |
+| Custom equipment | Add equipment not listed in the catalogue using physical dimensions and optional reference image, supplier and notes. Optional AI-assisted specification extraction is available for review. |
+| My Plan | Save equipment before or after checking its footprint, view fit status counts, edit measurements, remove saved items and resume saved planning. |
+| Reports | Individual A4 print / Save as PDF reports, text export and optional AI preparation summaries based on saved facts. |
+| Accessible interface | Mobile-first design, adjustable text sizes, keyboard focus, clear controls, reduced-motion support and a warm teal-and-cream visual identity. |
 
-Use Node 22+ and npm. From the repository root:
+### Equipment categories
 
-```sh
-npm ci
-cp .env.example .env.local
-npm run dev -- --hostname 0.0.0.0 --port 3000
+<table>
+  <tr>
+    <td align="center" width="33%"><img src="public/images/clay-bed.webp" alt="" width="130" /><br /><strong>Hospital Beds</strong></td>
+    <td align="center" width="33%"><img src="public/images/clay-wheelchair.webp" alt="" width="130" /><br /><strong>Wheelchairs</strong></td>
+    <td align="center" width="33%"><img src="public/images/clay-walker.webp" alt="" width="130" /><br /><strong>Walking Aids</strong></td>
+  </tr>
+  <tr>
+    <td align="center"><img src="public/images/clay-commode.webp" alt="" width="130" /><br /><strong>Commode Chairs</strong></td>
+    <td align="center"><img src="public/images/comfort-wellness.webp" alt="" width="130" /><br /><strong>Comfort &amp; Wellness</strong></td>
+    <td align="center"><img src="public/images/home-living.webp" alt="" width="130" /><br /><strong>Home &amp; Living</strong></td>
+  </tr>
+</table>
+
+### How Hi3D is used
+
+Hi3D-generated, product-matched 3D models are integrated into RUANG as GLB assets, with corresponding USDZ assets for compatible Apple devices. Models are prepared with mobile-friendly textures, product renders and orthographic top views while preserving the original supplied models.
+
+For personalisation, users can create a model in Hi3D, download the GLB, and import it into RUANG's AR workspace. Live model generation is not required to use RUANG's primary experience; the separate generation regression tool defaults to mock mode.
+
+## Tech stack
+
+| Layer | Technology |
+| --- | --- |
+| Web framework | Next.js 16 (App Router), React 19 |
+| Language | TypeScript |
+| Styling and interface | Tailwind CSS 4, CSS design tokens, Lucide React, Inter |
+| AI | Vercel AI SDK, Vercel AI Gateway, Google Gemini 2.5 Flash-Lite (configurable text and vision models) |
+| AI validation | Zod, structured model outputs, server-side request validation |
+| 3D and AR | Hi3D, Google `<model-viewer>`, glTF/GLB, USDZ, WebXR, Android Scene Viewer and iOS Quick Look |
+| Asset preparation | Sharp, glTF Validator, fflate and texture optimisation |
+| Planning engine | Deterministic TypeScript footprint calculations and SVG-based diagrams |
+| Persistence | Browser localStorage for saved plans and explicitly saved AI records; temporary imports and unsaved planning inputs in memory |
+| Reporting | Dedicated HTML/CSS print layout, browser PDF export and plain-text summaries |
+| Hosting | Vercel |
+| Development and testing | Node.js 22+, npm, ESLint, TypeScript, Node test runner and tsx |
+
+## Architecture
+
+```mermaid
+flowchart TD
+    U[Family / caregiver] --> W[RUANG mobile-first web app]
+    W --> C[Equipment catalogue]
+    W --> A[Optional AI assistance]
+    W --> V[3D viewer and AR]
+    W --> P[Space planning engine]
+    C --> V
+    C --> P
+    A --> G[Server-side Next.js API]
+    G --> M[Vercel AI Gateway / Gemini]
+    V --> H[Hi3D GLB and USDZ assets]
+    V --> D[Supported device AR]
+    P --> S[My Plan / localStorage]
+    S --> R[Individual report / PDF]
 ```
 
-Open http://localhost:3000. Keep `HI3D_MOCK_MODE=true`. No credentials are needed for the planning, sample viewer or local GLB import. For production: `npm run build`, then `npm start`. Existing credential names remain compatible; never commit `.env.local`, keys or node_modules.
+**AI assists; calculations decide the footprint result.** The AI layer interprets descriptions, selects relevant existing product IDs, identifies visible room considerations and explains recorded planning facts. The numerical result comes from the deterministic planning engine, never from AI-estimated dimensions or an AR screenshot.
 
-## Phase 4 and 4.1 review scope
+### Project structure
 
-- Warm Linen / Teal / Seafoam / Sand design system, Inter typography, `ruang.` identity, metadata and favicon.
-- Home → Equipment → Equipment details → import matching GLB / 3D & AR → Check your space → Compare → My Plan.
-- Four clearly labelled illustrative catalogue entries: hospital bed, wheelchair, walking frame, commode. No verified suppliers, prices, dimensions or availability. No matching equipment GLBs are bundled; importing is explicit.
-- Fit checks use manually entered centimetres. The equipment rectangle plus optional clearance on each side is compared with the available rectangle. Compares both rectangle orientations, or retains an explicitly chosen orientation. Results: Footprint Fits, Needs Review, Does Not Fit; unconfirmed physical sizes remain unknown. No automatic 3D rotation, obstacle, doorway, care access or medical safety assessment. Drafts survive navigation.
-- Comparison shows user-entered dimensions and assessments. My Plan persists locally on this device and copies or downloads a plain-text summary with source/date, orientation and user-selected allowance. Imported GLBs are not persisted.
-- The detailed Phase 4 request and the subsequently supplied `RUANG_Product_Brief.pdf` guide this implementation. See [brief alignment review](docs/BRIEF_ALIGNMENT.md) for remaining asset/data gaps. Bundled home and equipment SVG illustrations are original project artwork, not supplier photography.
+```text
+src/
+  app/                 # Next.js pages and server API routes
+  components/          # Shared navigation, UI and 3D viewer
+  features/
+    ai/                # Discovery, room insights, extraction and summaries
+    create/            # GLB import and texture optimisation
+    home/              # Homepage animation
+    planning/          # Catalogue, model assets and product presentation
+    spatial/           # Space Check, comparison, saved plans and reports
+    preview/           # Model previews
+  lib/
+    ai/                # Server-side AI context and service
+    ar/                # Imported-model scale and USDZ preparation
+    generation/        # Hi3D integration and mock workflow
+    import/            # GLB validation
+  styles/              # Shared visual tokens
+public/                # Brand assets, illustrations, models and media
+docs/                  # Technical documentation and model audits
+scripts/               # Asset processing and browser verification
+tests/                 # Automated regression tests
+```
 
-## Preserved technical workflows
+## Getting started
 
-`/import` (also `/create`) uses the existing GLB validator, file replacement/removal, optional 2048px texture optimisation and interactive ModelViewer. `/preview` retains the licensed sample chair; `/preview?task=…` retains generation results. Rotation, zoom, reset, auto-rotation, bounding-box dimensions and AR handling remain intact. An imported model is never replaced with the sample.
+### Prerequisites
 
-`/tools/generation` retains image upload/preview, mock submission and task polling for regression testing, outside primary navigation. Live mode controls are disabled there. The existing server-only integration and paid-submission gates are retained, with no live requests made during this phase. See [Phase 3 technical documentation](docs/PHASE_3.md). Legacy `OBJEX_LIVE_ACCESS_TOKEN`, headers, handles and storage names intentionally remain unchanged.
+- Node.js 22 or newer
+- npm
+- A modern browser (a compatible mobile device is required for native AR)
 
-Local GLB AR uses WebXR / iOS Quick Look; native Android Scene Viewer cannot fetch browser Blob URLs. iOS imported USDZ preparation and uniform initial scaling remain unchanged. The sample chair remains available for regression testing. Uploaded-model Quick Look rendering remains a known physical-device verification issue: desktop tests do not prove that iOS AR works. See [imported Quick Look notes](docs/IMPORTED_QUICK_LOOK.md) and [AR testing](docs/AR_TESTING.md).
+```bash
+git clone https://github.com/Jyy1230/RUANG.git
+cd RUANG
+npm ci
+```
 
-Model bounding boxes and adjusted AR preview dimensions are not verified physical product measurements. Free pinch scaling is not calibrated sizing. Supplier confirmation is required before equipment purchase or rental.
+Copy the environment template:
 
-## Architecture and verification
+```bash
+# macOS / Linux / Git Bash
+cp .env.example .env.local
+```
 
-- `src/app`: routes and metadata; `src/components`: shared shell, UI and existing 3D viewer.
-- `src/features/planning`: sample catalogue, local planning UI and pure fit calculation.
-- `src/features/create`: original GLB and image upload workflows.
-- `src/lib/ar`, `src/lib/import`, `src/lib/generation`: existing validation, conversion and secure API logic.
-- `src/styles/tokens.css`: reusable design tokens; `public/illustrations`: original SVG artwork.
+```bat
+:: Windows Command Prompt
+copy .env.example .env.local
+```
 
-```sh
+Start the development server:
+
+```bash
+npm run dev
+```
+
+Open [http://localhost:3000](http://localhost:3000).
+
+### Environment variables
+
+The core catalogue, 3D viewer, manual planning, local saves and reporting do not require AI or Hi3D credentials.
+
+| Variable | Purpose |
+| --- | --- |
+| `HI3D_MOCK_MODE` | Keep `true` for development and demos without paid generation calls. |
+| `AI_GATEWAY_API_KEY` | Optional server-only Vercel AI Gateway key for live AI assistance. |
+| `RUANG_AI_ENABLED` | Set to `false` to disable AI requests. |
+| `RUANG_AI_TEXT_MODEL` | Defaults to `google/gemini-2.5-flash-lite`. |
+| `RUANG_AI_VISION_MODEL` | Defaults to `google/gemini-2.5-flash-lite`. |
+
+Other optional generation integration settings are documented in [`.env.example`](.env.example) and [the generation documentation](docs/PHASE_3.md). Never commit `.env.local` or API credentials.
+
+### Development checks
+
+```bash
 npm test
 npm run lint
 npm run typecheck
 npm run build
+npm start
 ```
 
-See [Phase 4 deployment and manual rebranding](docs/PHASE_4.md). Phase 4/4.1 review notes and branches are historical; current release instructions are in the Phase 7 notes. Git identity: Joan Yee <joanyee2003@gmail.com>.
+Use the deployed HTTPS URL to test AR on a compatible Android or iOS device. See [AR testing](docs/AR_TESTING.md) and [imported Quick Look notes](docs/IMPORTED_QUICK_LOOK.md). Desktop viewer tests do not establish successful native AR placement.
 
-Phase 4.1 refreshes the mobile presentation, imagery and progressive disclosure while preserving fit, persistence, uploads and AR processing. See [UI polish review notes](docs/PHASE_4_1.md). Local generated artwork is conceptual, not verified product photography. Texture options are in Advanced Settings; model/AR technical details are expandable. Production supplied for this phase: https://ruang-homecare.vercel.app.
+## Privacy, accuracy and limitations
 
-Repository: https://github.com/Jyy1230/RUANG · Existing Vercel project: **ruang**. The rename is verified; earlier Phase 4 manual rename notes are historical.
+- RUANG does not require an account. Saved plans are stored locally in the browser, not synchronised across devices. Imported GLB files are temporary.
+- AI is optional and requires explicit consent before relevant inputs are sent to an external provider. RUANG does not persist original AI room or specification photos; reviewed observations and summaries are saved only when requested.
+- Space Check compares rectangular floor footprints based on entered dimensions. It does not assess obstacles, medical safety, accessibility, delivery routes or required caregiving clearances.
+- Product renders and AR models are visual references. Model geometry is not independent verification of a product's physical dimensions. Some previews are approximate and uniformly scalable.
+- Supplier prices, specifications and availability should be confirmed with the supplier before renting or purchasing. AI suggestions are exploratory planning information, not clinical advice.
+- Native AR availability and behaviour depend on the device, browser and installed AR services.
 
-## Phase 5 — clay visual identity
+## Further documentation
 
-The supplied three-screen reference guides a simpler Home layout, a caregiver-and-parent clay hero, four individual clay equipment illustrations, a prominent catalogue import action, and compact detail/viewer controls. See [Phase 5 verification and release notes](docs/PHASE_5.md). The artwork is conceptual and does not replace interactive GLB models or establish physical dimensions. All Phase 4 and 4.1 functionality is retained. The user has authorised merging the tested Phase 5 branch into main and deployment to the existing production domain.
+- [Catalogue, Hi3D asset integration and model audits](docs/COMPLETE_CATALOGUE.md)
+- [Catalogue thumbnail rendering](docs/CATALOGUE_THUMBNAILS.md)
+- [GLB import](docs/GLB_IMPORT.md)
+- [Footprint planning MVP](docs/FOOTPRINT_MVP.md)
+- [AI setup and privacy controls](docs/PHASE_8.md)
+- [Equipment discovery form](docs/DISCOVERY_FORM.md)
+- [Room photo analysis](docs/ROOM_ANALYSIS.md)
+- [Individual print reports](docs/PRINT_REPORTS.md)
+- [Development and regression documentation](docs/)
 
-## Phase 6 — integrated planning and motion
+The earlier phase-by-phase README is retained in [repository history](https://github.com/Jyy1230/RUANG/blob/16f175bd41cdf6bcf72c5a2ef6c9ac91027d6fc5/README.md). Historical documents may describe features outside the current demo flow.
 
-The hero and illustrated workflow cards now guide distinct planning actions. Equipment context follows import, preview, confirmed space checks and saved plans. Comparison uses compact thumbnails; the footprint diagram is generated from real inputs; My Plan has next-action and saved feedback. Lightweight CSS/IntersectionObserver motion respects reduced motion and never transforms the actual AR scene. See [Phase 6 notes](docs/PHASE_6.md). The bundled sample remains the licensed Sheen Chair; matching care-equipment models and verified same-category variants are not supplied.
+## Acknowledgements
 
-## Phase 7 — home preparation planning
+Developed by the RUANG hackathon team. Special thanks to Hi3D for the AI 3D creation technology used in the model workflow, and to the open-source projects and tools that support the application.
 
-Space Check now supports Basic Footprint Check or Advanced Space Planning with independent, user-reviewed left/right/front/rear allowances. Doorway Check compares confirmed transport width/configuration with a clear opening. Add custom equipment without a GLB; compare same-category options under shared criteria; track planning progress and optional steps in My Plan. View the private local A4 report and use Print / Save as PDF; existing copy/text export remains. See [Phase 7 calculations, migration, privacy and model-readiness notes](docs/PHASE_7.md).
+---
 
-Existing saved plans are migrated in place under the unchanged storage key. Small reference thumbnails are optional; quota failures are reported. Planning results are not clinical safety, accessibility or delivery-route assessments. No new Hi3D models or paid calls are used.
-
-## Phase 8 — contextual AI assistance
-
-Six optional workflows use server-only Vercel AI Gateway: equipment discovery on Home/Equipment; reviewed specification extraction in custom equipment; room photo observations and layout alternatives in Space Check; planning explanations in Space Check/Doorway/Compare; and an explicitly saved preparation summary in My Plan/report. The manual journey, deterministic calculations, old local plans and 3D/AR pipeline remain available without AI.
-
-Install with `npm ci`. The default model for text and vision is `google/gemini-2.5-flash-lite`, configurable via `RUANG_AI_TEXT_MODEL` and `RUANG_AI_VISION_MODEL`. The existing Production `AI_GATEWAY_API_KEY` is used only server-side. Local/Preview environments without a key show an honest unavailable state. `RUANG_AI_ENABLED=false` disables AI. Builds/tests never make paid AI/Hi3D calls; routine provider tests use injection.
-
-Before explicit submission, users consent to sending the displayed inputs to an external AI service. Images are compressed locally, not saved by RUANG, and no source photos enter localStorage. AI summaries/confirmed observations use a separate local key and are saved only on request. AI extraction is not supplier verification; unit conversion is deterministic and measurements require review.
-
-See [Phase 8 setup, controls, models, verification and phone testing](docs/PHASE_8.md). Serverless in-memory abuse controls are best effort; the existing Gateway budget and optional kill switch remain important. No automatic requests/retries, new services, paid plans, provider keys or model fallbacks were added.
-
-Phase 8.1 improves layout output validation and partial-result handling, adds a labelled deterministic manual orientation fallback, separates AI extraction review from physical measurement confirmation, and moves the compact AI summary below the saved plan. See [Phase 8.1 reliability notes](docs/PHASE_8_1.md). No 3D/AR processing or Hi3D credentials/workflows are changed.
-
-## Phase 9 — mobile product polish
-
-The Home journey, reusable equipment/category cards, Discovery presentation, equipment details, viewer toolbar, numbered Space Check sections, extraction/room-analysis panels, stacked mobile comparison and My Plan checklist/report actions share the existing RUANG design system. PR #3 category intent and English-interface behaviour are retained. Primary navigation stays Home / Equipment / My Plan.
-
-See [Phase 9 release and browser verification](docs/PHASE_9.md). `scripts/verify-phase9.mjs` checks stacked mobile cards, tablet/desktop columns, shared calculations, preferences, checklist persistence, report/PDF, 16px form inputs, navigation and real viewer controls at 320–430px and larger sizes. Existing six-workflow, reliability and Discovery browser scripts remain available. No live AI or Hi3D calls are needed for these checks.
-
-## Phase 9.1
-
-AI planning responses retain safe optional content, while calculated facts and recorded missing-field states remain application-owned. Layout options lead with diagrams; the optional four-stage journey connects existing pages. See [implementation and verification](docs/PHASE_9_1.md). Existing GLB/AR processing and Hi3D mock mode are unchanged.
-
-## Brand assets
-
-The supplied doorway-r reference is recreated as flat, font-independent SVG paths in `public/logo.svg`; the symbol replaces the first letter rather than accompanying another “r”. `public/logo-icon.svg` is the standalone mark, and `public/favicon.svg` is the small-icon version. Shared placement uses `src/components/brand/logo.tsx`. The header, footer and printable report use the same wordmark. Brand artwork uses Deep Teal #205D60, Sand #D9C0A2 and Terracotta #B96F54; social/Apple backgrounds use Linen #F7F5EF. No application-wide colour tokens or features were changed.
-
-PNG bookmark icons (192/512px), the Apple icon (180px), the Next.js icon copy and the 1200×630 sharing card are derived assets. Regenerate with `node scripts/generate-brand-assets.mjs` after changing the master SVGs. This does not add PWA installation or offline functionality.
-
-## Mobile visual refinement
-
-The latest visual pass adds warm section framing, full-bleed square equipment images, concise equipment/import screens and compact measurement/result disclosures. It preserves the existing journey, saved data, six AI workflows and model/AR processing. See [scope and regression checks](docs/VISUAL_REFINEMENT.md). `scripts/verify-visual-refinement.mjs` checks responsive image bounds and real navigation/save behaviour with a clean synthetic plan and no live AI requests.
-
-The landing hero and How it works backgrounds extend to both mobile viewport edges with 24px inner padding and 40px vertical padding. Their inner illustrations/cards remain rounded. Catalogue import/custom actions stay below the grid as equal-sized primary/outlined buttons, and Resume plan uses the same outlined secondary treatment. Routes and data handling are unchanged.
-
-## Phase 10.2 — Guided space planning
-
-Space Check now uses Equipment → Room → Access → Results with persistent per-equipment drafts, followed by an independent doorway check and saved results summary. AI consent/insights and stacked layout comparisons remain optional, with all numerical facts owned by the original engine. See [workflow, boundaries and verification](docs/PHASE_10_2.md). No model-processing or paid-provider changes were made.
-
-Phase 10.3 refines doorway input/results and comparison setup, shared criteria, stacked results, option details and explicit preferred-option confirmation. Existing calculations and individual plans remain authoritative. See [implementation and validation notes](docs/PHASE_10_3.md).
-
-Space Check uses a consistent sequential progress stepper with equipment-specific resume checkpoints; saved measurements stay prefilled and separate from completion states. See [progress behaviour and regression notes](docs/PROGRESS_STEPPER.md).
-
-My Plan now provides focused dashboard, grouped issues, equipment detail, checklist and AI summary views, with shared preparation progress and a complete expandable/printable report. Text downloads and manual reporting remain available without AI. See [preparation journey notes](docs/PREPARATION_JOURNEY.md).
-
-Real supplier catalogue: six researched products (4 December 2026), three original Hi3D GLBs, audited hosted USDZ copies and dimension-configured fixed-scale catalogue AR. Legacy plans and uncalibrated custom imports remain separate. See [sources, geometry audits, compatibility and physical-device test procedure](docs/REAL_CATALOGUE_AND_AR.md). Photos with unconfirmed rights are not republished; model renders/category placeholders are labelled.
-
-Temporary planning inputs now last only for the current loaded page and client-side navigation. Refresh or **Start planning** clears drafts; **Resume plan** and saved-plan Edit actions restore intentionally saved facts. My Plan includes a confirmed reset utility with separate opt-ins for custom equipment and AI notes. See [Fresh planning sessions](docs/FRESH_PLANNING_SESSIONS.md) for storage compatibility and regression testing.
-
-The targeted [mobile action refinement](docs/MOBILE_ACTION_REFINEMENT.md) standardises comparison, supplier, equipment-detail and preview buttons and clarifies the static Hi3D import guide. Existing data, session, AI, validation and 3D/AR logic remain unchanged. Run `scripts/verify-mobile-actions.mjs` for the focused mobile/desktop browser checks.
-
-[Additional catalogue integration](docs/ADDITIONAL_CATALOGUE.md) adds two Remeds beds, an iElder hoist and LEW-01/02 wheelchairs. Two beds have preserved originals, aligned GLBs, matching USDZs and model-render thumbnails. The hoist model awaits resend; its entry and the wheelchairs remain usable for confirmed measurement-based planning without unrelated sample fallbacks.
-
-### Final footprint MVP
-
-The active journey is Equipment → Room → Results, with automatic two-position footprint checks, compact shared-room equipment comparison and a simple My Plan/report overview. Doorway and extra-space tasks are retired from the active UI; historical records remain intact. All six opt-in AI features and existing GLB/AR workflows remain available. Five lightweight orthographic model renders support the measured 2D diagrams. See [implementation and focused checks](docs/FOOTPRINT_MVP.md).
-
-The latest UI cleanup keeps sources internally while shortening product specifications and AR guidance. Room AI uses one expandable form; comparison uses compact selectors, five essential rows, a factual outcome and paired layouts at a common scale. Sample assets remain available internally at `/preview?sample=true`, without a user-facing sample entry.
-
-Individual reports now open from each My Plan card, or an explicit equipment selector. Downloads, copy, printing and saved AI summaries are scoped by equipment ID. Results include a temporary Rotate 90° diagram preview and a single contextual AI explanation card; rotation does not change saved checks or 3D/AR models.
-
-Global navigation uses Home, Equipment, AR and My Plan with no secondary tabs. AR opens `/import` directly for independent GLB upload; no catalogue choice is required. Catalogue custom creation uses a compact + Add button beside the Equipment title, matching My Plan. Import remains accessible through the AR main-navigation item. Old Equipment `?tool=visualise` and `?tool=check` links resolve to import and fit checking. Measurement checks, comparison and contextual product actions remain available. GLBs retain existing temporary page-memory storage; saving equipment does not persist a model file. Physical AR launch still needs a supported device.
-
-Result diagrams and saved equipment cards provide supplier access when the catalogue has a valid product URL. Supplier links open in a separate tab; products without a URL retain the single full-width rotation action.
-
-Equipment Details uses a confirmed-removal Star toggle backed by the existing saved-plan key. Saving an unchecked item retains catalogue measurements without generating a fit; My Plan partitions saved items into Fits, Does not fit and Not checked using current check signatures. Detail pages hide duplicate model-dimension UI while the viewer retains all internal calibration/scaling data; standalone imports keep their existing geometry measurements.
-
-Comparison opens in the source product’s category and keeps drafts scoped to that product. Results retain Edit comparison and a single bottom “Explain this comparison with AI” entry with explicit consent; obsolete preferred-option, custom-creation and My Plan page actions are removed. Existing saved preferences are not changed.
-
-For the current demo, the two-product comparison results omit the optional AI
-explanation entry point. The underlying `PlanningAI` implementation remains
-available; room analysis and space-check insights are unchanged.
+<div align="center">
+  <strong>RUANG — Make room for care.</strong><br />
+  <a href="https://ruang-homecare.vercel.app/">Explore the live application</a>
+</div>
