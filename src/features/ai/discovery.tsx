@@ -198,11 +198,6 @@ export function Discovery() {
       <p className="finder-limitation">
         Suggestions are for planning, not clinical advice.
       </p>
-      {(!result || !result.products.length) && (
-        <Link className="secondary finder-action" href="/equipment">
-          Browse equipment
-        </Link>
-      )}
     </AIPanel>
   );
 }

@@ -280,10 +280,9 @@ try {
   await submit().click();
   await panel.getByRole("alert").waitFor();
   assert.equal(await panel.locator(".finder-product-card").count(), 0);
-  assert.ok(
-    await panel
-      .getByRole("link", { name: "Browse equipment", exact: true })
-      .isVisible(),
+  assert.equal(
+    await panel.getByRole("link", { name: "Browse equipment", exact: true }).count(),
+    0,
   );
   responseMode = "error";
   await need.fill(description + " I have not chosen any equipment.");

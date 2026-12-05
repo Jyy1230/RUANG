@@ -20,7 +20,8 @@ transparent thumbnails and Morandi backgrounds come directly from local data.
 The AI cannot supply those card fields or navigation URLs.
 
 Cards link directly to `/equipment/{id}`. Edit description preserves the input
-and clears consent; manual browsing remains available on empty/error results.
+and clears consent. The redundant Browse equipment action is removed; the global
+Equipment navigation remains available.
 No comparison AI entry point is restored.
 
 Verification uses deterministic provider/browser fixtures, without paid requests:
