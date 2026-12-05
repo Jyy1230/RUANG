@@ -180,7 +180,7 @@ export function GlbUpload({
             onClick={() => input.current?.click()}
           >
             <UploadCloud size={18} aria-hidden />
-            Upload 3D model
+            Choose GLB file
           </button>
         </div>
       </details>

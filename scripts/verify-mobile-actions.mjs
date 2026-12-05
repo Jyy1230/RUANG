@@ -336,7 +336,7 @@ try {
     );
   assert.equal(
     await p
-      .getByRole("button", { name: "Upload 3D model", exact: true })
+      .getByRole("button", { name: "Choose GLB file", exact: true })
       .isEnabled(),
     true,
   );
