@@ -1411,7 +1411,12 @@ main h1 { letter-spacing: -0.02em; }
 .equipment-card .catalogue-product-image { aspect-ratio:1; padding:0; }
 .equipment-card .catalogue-product-image img { display:block; width:100%; height:100%; aspect-ratio:1; object-fit:contain; object-position:center; padding:0; }
 
-.catalogue-render-label { display:block; margin-bottom:6px; font-size:14px; line-height:1.4; color:var(--muted); }
+ .catalogue-product-card .equipment-card-link { display:flex; flex-direction:column; }
+.catalogue-product-card .catalogue-product-image { flex:none; }
+.catalogue-product-card .equipment-card-body { display:flex; flex:1; flex-direction:column; gap:4px; padding:12px; }
+.catalogue-product-card .catalogue-supplier { font-size:14px; font-weight:400; line-height:1.4; }
+.catalogue-product-card .catalogue-price { font-size:15px; font-weight:600; line-height:1.4; color:var(--accent); }
+.catalogue-render-label { display:block; margin-top:auto; padding-top:6px; font-size:12px; line-height:1.4; color:#65706F; }
 
 /* Description-led category finder; ordinary catalogue filters are independent. */
 .finder-results { display:grid; gap:20px; font-size:16px; line-height:1.55; }

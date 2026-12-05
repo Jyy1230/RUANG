@@ -167,6 +167,44 @@ try {
           await card.getByText("Hi3D model render", { exact: true }).count(),
           1,
         );
+        assert.equal(await card.locator("svg").count(), 0);
+        assert.equal(
+          await card
+            .getByText("Matching 3D model available", { exact: true })
+            .count(),
+          0,
+        );
+        assert.equal(
+          await card
+            .locator(".equipment-card-body > :last-child")
+            .textContent(),
+          "Hi3D model render",
+        );
+        const priceText = await card.locator(".catalogue-price").textContent();
+        assert.doesNotMatch(priceText, /purchase|rental|promotional/i);
+        const examples = {
+          "bed-001": "RM150/month",
+          "wf-001": "RM169.80",
+          "cc-001": "RM1,500",
+          "bed-003": "RM200/month",
+          "mc-001": "RM6,500",
+        };
+        if (examples[id]) assert.equal(priceText, examples[id]);
+        assert.equal(
+          await card
+            .locator(".catalogue-render-label")
+            .evaluate((e) => getComputedStyle(e).fontSize),
+          "12px",
+        );
+        const linkBounds = await card
+            .locator(".equipment-card-link")
+            .boundingBox(),
+          cardBounds = await card.boundingBox();
+        assert.ok(
+          Math.abs(linkBounds.height - (cardBounds.height - 2)) < 3,
+          "Entire card must be clickable",
+        );
+
         assert.ok(
           await card.locator(".equipment-card-body").evaluate((e) => {
             const background = getComputedStyle(e).backgroundColor;
@@ -184,6 +222,21 @@ try {
           () => document.documentElement.scrollWidth <= innerWidth,
         ),
       );
+      const boxes = await p
+        .locator(".catalogue-product-card")
+        .evaluateAll((nodes) =>
+          nodes.map((e) => {
+            const r = e.getBoundingClientRect();
+            return { top: r.top, height: r.height };
+          }),
+        );
+      for (const a of boxes)
+        for (const b of boxes)
+          if (Math.abs(a.top - b.top) < 1)
+            assert.ok(
+              Math.abs(a.height - b.height) < 2,
+              "Row card heights differ",
+            );
     }
   }
   await p.getByRole("button", { name: /^Text size:/ }).click();

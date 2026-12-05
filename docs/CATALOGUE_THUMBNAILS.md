@@ -51,3 +51,16 @@ Checks cover alpha channels/corners, complete opaque bounds, file sizes,
 GLB/USDZ hashes, all six exact colours, image framing, labels, category filters,
 saved-state preservation, no catalogue model downloads, and mobile/desktop at
 A/A+/A++. This does not modify or newly certify native AR or physical scale.
+
+## Compact product card presentation
+
+Product cards show the thumbnail, product name, supplier, compact primary offer
+and a small muted Hi3D attribution at the bottom. Their full-height link remains
+clickable and flex layout keeps each grid row equal in height. Homepage category
+cards retain their existing arrows and presentation.
+
+The catalogue-only price formatter omits purchase/rental/promotional labels and
+alternative offers. Monthly prices retain `/month`; an essential quantity or
+package basis is retained so a set price is never implied to be a single-unit
+price. Full alternatives, promotion flags and rental terms continue to use the
+unchanged `priceLabel` on Equipment Details and elsewhere.

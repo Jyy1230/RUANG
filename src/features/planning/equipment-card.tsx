@@ -1,7 +1,8 @@
 import Link from "next/link";
-import { findEquipment, priceLabel } from "./catalogue";
+import { findEquipment } from "./catalogue";
 import Image from "next/image";
 import { ChevronRight } from "lucide-react";
+import { catalogueCardPrice } from "./catalogue-card-price";
 import thumbnails from "./catalogue-thumbnails.json";
 
 const categoryBackground: Record<string, string> = {
@@ -15,7 +16,6 @@ const categoryBackground: Record<string, string> = {
 export function EquipmentCard({
   item,
   src,
-  confirmed = false,
   modelAvailable = false,
   categoryOnly = false,
 }: {
@@ -32,7 +32,7 @@ export function EquipmentCard({
       : undefined;
   return (
     <article
-      className={`equipment-card ${categoryOnly ? "category-card" : ""}`}
+      className={`equipment-card ${categoryOnly ? "category-card" : "catalogue-product-card"}`}
     >
       <Link
         href={
@@ -74,56 +74,37 @@ export function EquipmentCard({
             height={640}
             sizes="(min-width:1024px) 250px, (min-width:640px) 30vw, 45vw"
           />
-          {!categoryOnly && !thumbnail && (
-            <span className="equipment-example">
-              {research
-                ? modelAvailable
-                  ? "Hi3D model render"
-                  : "Category illustration"
-                : "Legacy example"}
-            </span>
-          )}
         </div>
         <div className="equipment-card-body">
-          {thumbnail && (
-            <span className="catalogue-render-label">Hi3D model render</span>
-          )}
           <div className="flex items-start justify-between gap-2">
             <h3 className="min-w-0 font-semibold text-small">
               {categoryOnly ? item.category : item.name}
             </h3>
-            {/* Chevron = go to a page in this app; ↗ is reserved for external supplier links. */}
-            <ChevronRight
-              size={18}
-              className="shrink-0 text-accent"
-              aria-hidden="true"
-            />
+            {categoryOnly && (
+              <ChevronRight
+                size={18}
+                className="shrink-0 text-accent"
+                aria-hidden="true"
+              />
+            )}
           </div>
           {!categoryOnly && (
             <>
               {research && (
                 <>
-                  <p className="mt-2 text-caption">{research.supplier}</p>
-                  <p className="text-caption font-semibold text-accent">
-                    {priceLabel(findEquipment(item.id)!)}
+                  <p className="catalogue-supplier">{research.supplier}</p>
+                  <p className="catalogue-price">
+                    {catalogueCardPrice(research.price)}
                   </p>
                 </>
               )}
-              {confirmed && (
-                <p className="mt-2 text-caption text-success">
-                  User-confirmed dimensions
-                </p>
-              )}
-              {!modelAvailable && findEquipment(item.id)?.modelNotice && (
-                <p className="mt-2 text-caption text-muted">
-                  {findEquipment(item.id)!.modelNotice}
-                </p>
-              )}
-              {modelAvailable && (
-                <p className="mt-2 text-caption text-success">
-                  Matching 3D model available
-                </p>
-              )}
+              <span className="catalogue-render-label">
+                {modelAvailable
+                  ? "Hi3D model render"
+                  : research
+                    ? "Category illustration"
+                    : "Legacy example"}
+              </span>
             </>
           )}
         </div>
