@@ -312,7 +312,7 @@ try {
   assert.equal(await p.locator('a[href="/equipment/wc-002"]').count(), 0);
   await go("/import");
   await p
-    .getByRole("button", { name: "Choose GLB file", exact: true })
+    .getByRole("button", { name: "Upload 3D model", exact: true })
     .waitFor();
   assert.equal(await p.locator(".import-step-number").count(), 3);
   assert.equal(

@@ -204,7 +204,7 @@ try {
     await p.goto(base + "/import?equipment=wheelchair");
     const chooser = p.waitForEvent("filechooser");
     await p
-      .getByRole("button", { name: "Choose GLB file", exact: true })
+      .getByRole("button", { name: "Upload 3D model", exact: true })
       .click();
     await (await chooser).setFiles(process.env.RUANG_TEST_GLB);
     await p.waitForFunction(

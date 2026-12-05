@@ -25,7 +25,7 @@ export function ImportWorkspace({ equipmentId }: { equipmentId?: string }) {
   return (
     <div className="import-workspace mx-auto max-w-3xl">
       <h1 className="text-h1 font-semibold">
-        {item ? "Bring it into view" : "Upload a GLB file"}
+        {item ? "Bring it into view" : "Bring in your own 3D model"}
       </h1>
       {item ? (
         <div className="selected-equipment-row my-4">

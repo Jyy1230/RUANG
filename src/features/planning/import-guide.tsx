@@ -3,7 +3,7 @@ export function ImportGuide() {
   return (
     <section className="import-guide" aria-labelledby="import-guide-title">
       <h2 id="import-guide-title" className="text-small font-semibold">
-        How to import
+        How it works
       </h2>
       <ol className="import-process">
         {[
