@@ -44,7 +44,8 @@ Users can also open the independent AR experience to import their own 3D model w
 | Interactive 3D & AR | Rotate and zoom product models; preview supported catalogue models in the real environment using native or browser AR. |
 | Personal AR experience | Import a GLB file (up to 50 MB), inspect the model and explore it in AR. Supports personal objects, furniture and decorative items as well as care equipment. |
 | AI room insights | Optionally analyse a room photo to identify visible considerations, furniture nearby, areas to measure and practical next steps. Review observations before saving them. |
-| Space Check | Guided Equipment → Room → Results flow with automatic 0°/90° footprint evaluation, a 2D diagram and remaining-space or shortfall measurements. Optional AI explanations use the calculated facts. |
+| Space Check | Guided Equipment → Room → Results flow with automatic 0°/90° footprint evaluation, a 2D diagram and remaining-space or shortfall measurements. |
+| AI space check insights | Explains why equipment fits or does not fit based on calculated results, suggests practical next steps and helps users explore alternative positions without changing the underlying measurements or fit calculations. |
 | Equipment comparison | Compare two options within a category against the same room dimensions without overwriting individual saved checks. |
 | Custom equipment | Add equipment not listed in the catalogue using physical dimensions and optional reference image, supplier and notes. Optional AI-assisted specification extraction is available for review. |
 | My Plan | Save equipment before or after checking its footprint, view fit status counts, edit measurements, remove saved items and resume saved planning. |
