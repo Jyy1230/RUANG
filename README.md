@@ -2,19 +2,20 @@
   <img src="public/logo.svg" alt="RUANG" width="200" />
 
   <h1>Make room for care.</h1>
-  <p><strong>AI &amp; AR Home Care and Wellbeing Planner</strong></p>
+  <p><strong>AI-Powered 3D & AR Home-Care Readiness Planner</strong></p>
   <p>Helping Malaysian families and caregivers prepare a home that feels comfortable, familiar and ready for care.</p>
   <p><a href="https://ruang-homecare.vercel.app/"><strong>Live demo</strong></a> · <a href="#features">Features</a> · <a href="#tech-stack">Tech stack</a> · <a href="#getting-started">Getting started</a></p>
   <img src="public/images/ruang-hero-poster.webp" alt="Illustrative scene of a caregiver and an older family member at home" width="680" />
 </div>
 
 ## About RUANG
+RUANG is an AI-powered 3D & AR Home-Care Readiness Planner that helps families visualise, plan and assess their living spaces before bringing home essential care equipment.
 
-Preparing a home for an older loved one, a person returning from hospital, or someone who needs everyday mobility support can be overwhelming. Families may not know which equipment to explore, how much room it occupies, or what to measure before renting or purchasing it.
+By combining 3D visualisation, Augmented Reality (AR) and spatial assessment, RUANG allows users to preview how home-care equipment fits within their actual living environments, helping them make more informed decisions before purchasing or renting.
 
-RUANG brings equipment discovery, interactive 3D models, augmented reality (AR) and measurement-based space planning into a single mobile-first web application. It also makes room for personal comfort and wellbeing, allowing users to explore familiar objects and create a space that still feels like home.
+More than just visualising products, RUANG bridges the gap between equipment selection and real-world space suitability, making home-care preparation easier, smarter and more confident.
 
-Built for the Luma Malaysia AI Hackathon 2026, with Hi3D-generated 3D assets integrated into a practical home-care planning experience.
+Our mission is simple: to help everyone create a home that is better prepared for care.
 
 ### Who it is for
 
